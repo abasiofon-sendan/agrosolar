@@ -1139,123 +1139,60 @@ Supported by the British Council and global partners, AgroSolar provides trainin
 
 </section>
 
-<!-- PITCH PRESENTATION -->
+<!-- ================= AGROSOLAR VISION SHOWCASE ================= -->
 
-<!-- ================= PITCH PRESENTATION ================= -->
+<section data-nav="light" class="vision-showcase" aria-labelledby="vision-showcase-title">
 
-<section data-nav="light" class="pitch-preview">
+    <div class="vision-showcase-inner">
 
-    <div class="pitch-header">
+        <div class="vision-editorial">
 
-        <span class="pitch-label">
-            ASTIC PROJECT PRESENTATION
-        </span>
+            <div class="vision-brand-mark" aria-hidden="true">
+                <span class="vision-brand-name">ASTIC</span>
+                <span class="vision-brand-bracket">[</span>
+                <svg class="vision-brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 6.5C2 5.7 2.7 5 3.5 5H9c1.7 0 3 1.3 3 3v11c0-1.1-.9-2-2-2H3.5C2.7 17 2 16.3 2 15.5v-9Z"/>
+                    <path d="M22 6.5c0-.8-.7-1.5-1.5-1.5H15c-1.7 0-3 1.3-3 3v11c0-1.1.9-2 2-2h6.5c.8 0 1.5-.7 1.5-1.5v-9Z"/>
+                </svg>
+                <span class="vision-brand-bracket">]</span>
+            </div>
 
-        <h1>Discover the AgroSolar Vision</h1>
+            <div class="vision-copy">
+                <h2 id="vision-showcase-title">Discover the AgroSolar Vision.</h2>
+                <p>
+                    Explore how the AgroSolar Technopreneurship and Innovation Centre (ASTIC)
+                    harnesses solar-powered cold storage, sustainable agriculture, and youth
+                    innovation to reduce post-harvest losses and empower communities.
+                </p>
+                <a href="pitch" class="vision-cta" aria-label="Discover the AgroSolar pitch presentation">
+                    <span>Discover</span>
+                    <span class="vision-cta-badge" aria-hidden="true">
+                        <i class="fa-solid fa-play"></i>
+                    </span>
+                </a>
+            </div>
 
-        <p>
-            Explore our pitch presentation to discover the innovation,
-            technology, partnerships and impact behind the AgroSolar
-            Technopreneurship and Innovation Centre (ASTIC).
-        </p>
-
-    </div>
-
-
-    <div class="pitch-content">
-
-        <!-- PRESENTATION PREVIEW -->
-
-        <div class="pitch-image">
-
-            <div class="pitch-image-frame">
-
-                <img
-                    src="images/pitch_cover.png.png"
-                    alt="AgroSolar Pitch Presentation">
-
-                <div class="pitch-image-overlay">
-
-                    <i class="fa-solid fa-play"></i>
-
-                    <span>Explore Presentation</span>
-
-                </div>
-
+            <div class="vision-meta">
+                <span class="vision-meta-cat">ASTIC</span>
+                <span class="vision-meta-sep" aria-hidden="true">/</span>
+                <span class="vision-meta-topic">Project Presentation</span>
             </div>
 
         </div>
 
-
-        <!-- PRESENTATION INFORMATION -->
-
-        <div class="pitch-text">
-
-            <span class="pitch-small-title">
-                AGROSOLAR HARVEST
-            </span>
-
-            <h2>
-                From Innovation to Impact
-            </h2>
-
-            <p>
-                The AgroSolar pitch deck presents the challenges we are
-                addressing, our solar-powered agro-processing innovation,
-                our approach to sustainable agriculture, and the
-                opportunities created through collaboration and
-                technopreneurship.
-            </p>
-
-
-            <div class="pitch-features">
-
-                <div class="pitch-feature">
-
-                    <i class="fa-solid fa-solar-panel"></i>
-
-                    <div>
-                        <h3>Clean Energy</h3>
-                        <p>Solar-powered agricultural solutions.</p>
-                    </div>
-
-                </div>
-
-
-                <div class="pitch-feature">
-
-                    <i class="fa-solid fa-seedling"></i>
-
-                    <div>
-                        <h3>Sustainable Agriculture</h3>
-                        <p>Solutions designed to reduce post-harvest losses.</p>
-                    </div>
-
-                </div>
-
-
-                <div class="pitch-feature">
-
-                    <i class="fa-solid fa-users"></i>
-
-                    <div>
-                        <h3>Innovation & Skills</h3>
-                        <p>Building practical skills through collaboration.</p>
-                    </div>
-
-                </div>
-
+        <div class="vision-media">
+            <div class="vision-video-frame">
+                <video
+                    id="visionVideo"
+                    class="vision-video"
+                    controls
+                    muted
+                    playsinline
+                    preload="metadata">
+                    <source src="assets/VID-20261106-WA0101.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
             </div>
-
-
-            <a href="pitch" class="pitch-btn">
-
-                VIEW FULL PITCH
-
-                <i class="fa-solid fa-arrow-right"></i>
-
-            </a>
-
         </div>
 
     </div>
@@ -1418,6 +1355,49 @@ Supported by the British Council and global partners, AgroSolar provides trainin
   }
 
   applyState();
+})();
+
+/* ===============================
+   VISION SHOWCASE AUTOPLAY ON VIEW
+   =============================== */
+(function () {
+  var video = document.getElementById("visionVideo");
+  if (!video || !("IntersectionObserver" in window)) {
+    return;
+  }
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) {
+    return;
+  }
+
+  var userPaused = false;
+  var autoPaused = false;
+
+  video.addEventListener("pause", function () {
+    if (!autoPaused) {
+      userPaused = true;
+    }
+    autoPaused = false;
+  });
+
+  video.addEventListener("play", function () {
+    userPaused = false;
+  });
+
+  var section = video.closest(".vision-showcase") || video;
+  new IntersectionObserver(function (entries) {
+    var visible = entries[0].isIntersecting;
+    if (visible && !userPaused) {
+      var p = video.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(function () {});
+      }
+    } else if (!visible && !video.paused) {
+      autoPaused = true;
+      video.pause();
+    }
+  }, { threshold: 0.4 }).observe(section);
 })();
 </script>
 

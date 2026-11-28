@@ -19,7 +19,7 @@ html, body {
 
 /* UNIFIED SECTION SPACING — headers, CTA banner, footer, course, team
    and team-intro sections excluded; they set their own padding explicitly */
-section:not(.header):not(.sub-header):not(.blog-header):not(.pitch-header-nav):not(.join-cta):not(.footer):not(.course):not(.team-section):not(.team-intro):not(.services-hero):not(.services-list):not(.gallery):not(.about-hero):not(.about-who):not(.about-stats):not(.about-mission):not(.about-vision):not(.visit-band):not(.activities-hero):not(.training-programs):not(.activities-grid):not(.recognition-band):not(.research-hero) {
+section:not(.header):not(.sub-header):not(.blog-header):not(.pitch-header-nav):not(.join-cta):not(.footer):not(.course):not(.team-section):not(.team-intro):not(.services-hero):not(.services-list):not(.gallery):not(.vision-showcase):not(.about-hero):not(.about-who):not(.about-stats):not(.about-mission):not(.about-vision):not(.visit-band):not(.activities-hero):not(.training-programs):not(.activities-grid):not(.recognition-band):not(.research-hero) {
 	padding: 70px 0;
 }
 
@@ -613,7 +613,7 @@ nav .fa {
    team-intro sections keep their own padding, never the generic padding */
 @media(max-width:700px){
 
-	section:not(.header):not(.sub-header):not(.blog-header):not(.pitch-header-nav):not(.join-cta):not(.footer):not(.course):not(.team-section):not(.team-intro):not(.services-hero):not(.services-list):not(.gallery):not(.about-hero):not(.about-who):not(.about-stats):not(.about-mission):not(.about-vision):not(.visit-band):not(.activities-hero):not(.training-programs):not(.activities-grid):not(.recognition-band):not(.research-hero) {
+	section:not(.header):not(.sub-header):not(.blog-header):not(.pitch-header-nav):not(.join-cta):not(.footer):not(.course):not(.team-section):not(.team-intro):not(.services-hero):not(.services-list):not(.gallery):not(.vision-showcase):not(.about-hero):not(.about-who):not(.about-stats):not(.about-mission):not(.about-vision):not(.visit-band):not(.activities-hero):not(.training-programs):not(.activities-grid):not(.recognition-band):not(.research-hero) {
 		padding: 50px 15px;
 	}
 
@@ -2259,366 +2259,231 @@ nav {
 
 }
 
-/* pitch_style_Home_Page */
 /* =========================================================
-   AGROSOLAR PITCH PRESENTATION SECTION
+   AGROSOLAR VISION SHOWCASE (HOME PAGE)
    ========================================================= */
 
-.pitch-preview {
-    width: 90%;
-    max-width: 1200px;
-    margin: 100px auto;
-    padding: 70px 60px;
-    background: #f7f9f6;
-    border-radius: 18px;
+.vision-showcase {
+    width: 100%;
+    padding: clamp(56px, 7vw, 96px) clamp(24px, 5vw, 64px);
+    background: #fafaf7;
+    border-top: 1px solid rgba(28, 51, 30, 0.06);
+    border-bottom: 1px solid rgba(28, 51, 30, 0.06);
     box-sizing: border-box;
-    overflow: hidden;
 }
 
-
-/* ================= PITCH HEADER ================= */
-
-.pitch-header {
-    max-width: 780px;
-    margin: 0 auto 55px;
-    text-align: center;
-}
-
-
-.pitch-label {
-    display: inline-block;
-    margin-bottom: 12px;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    color: #4f8a10;
-}
-
-
-.pitch-header h1 {
-    font-size: 36px;
-    line-height: 1.25;
-    margin: 0 0 18px;
-    color: #222;
-}
-
-
-.pitch-header p {
-    font-size: 15px;
-    line-height: 1.8;
-    color: #666;
+.vision-showcase-inner {
+    width: 100%;
+    max-width: 1280px;
     margin: 0 auto;
-}
-
-
-/* ================= MAIN CONTENT ================= */
-
-.pitch-content {
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 60px;
-    align-items: center;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: stretch;
 }
 
+/* ---------- LEFT EDITORIAL COLUMN ---------- */
 
-/* ================= PRESENTATION IMAGE ================= */
-
-.pitch-image {
-    position: relative;
-}
-
-
-.pitch-image-frame {
-    position: relative;
-    width: 100%;
-    background: #111;
-    border-radius: 12px;
-    padding: 12px;
-    box-sizing: border-box;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.15);
-    overflow: hidden;
-}
-
-
-.pitch-image-frame img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 6px;
-}
-
-
-/* ================= IMAGE OVERLAY ================= */
-
-.pitch-image-overlay {
-    position: absolute;
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
-    padding: 18px 20px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-
-    background: rgba(0, 0, 0, 0.72);
-    color: #fff;
-
-    opacity: 0;
-    transition: 0.35s;
-}
-
-
-.pitch-image-frame:hover .pitch-image-overlay {
-    opacity: 1;
-}
-
-
-.pitch-image-overlay i {
-    font-size: 14px;
-}
-
-
-.pitch-image-overlay span {
-    font-size: 13px;
-    font-weight: 500;
-}
-
-
-/* ================= TEXT AREA ================= */
-
-.pitch-text {
-    padding: 10px 0;
-}
-
-
-.pitch-small-title {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    color: #4f8a10;
-}
-
-
-.pitch-text h2 {
-    margin: 12px 0 18px;
-    font-size: 30px;
-    line-height: 1.3;
-    color: #222;
-}
-
-
-.pitch-text > p {
-    font-size: 14px;
-    line-height: 1.8;
-    color: #666;
-    margin-bottom: 28px;
-}
-
-
-/* ================= FEATURES ================= */
-
-.pitch-features {
+.vision-editorial {
     display: flex;
     flex-direction: column;
-    gap: 18px;
-    margin-bottom: 32px;
-}
-
-
-.pitch-feature {
-    display: flex;
+    justify-content: space-between;
     align-items: flex-start;
-    gap: 15px;
+    padding: 8px 0;
+    min-height: 460px;
 }
 
+.vision-brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #1c331e;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
 
-.pitch-feature > i {
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
+.vision-brand-bracket {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1;
+    opacity: 0.85;
+}
 
+.vision-brand-icon {
+    width: 18px;
+    height: 18px;
+    display: block;
+}
+
+.vision-copy {
+    margin: auto 0;
+    padding: 36px 0;
+    max-width: 470px;
+}
+
+.vision-copy h2 {
+    margin: 0 0 18px;
+    font-size: clamp(30px, 3.4vw, 44px);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: #1c331e;
+}
+
+.vision-copy p {
+    margin: 0 0 30px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #3f463e;
+}
+
+.vision-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    padding: 8px 8px 8px 26px;
+    background: #1d3b1e;
+    color: #ffffff;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    transition: background-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+
+.vision-cta:hover {
+    background: #152d16;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(29, 59, 30, 0.2);
+}
+
+.vision-cta:focus-visible {
+    outline: 2px solid #1d3b1e;
+    outline-offset: 3px;
+}
+
+.vision-cta-badge {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    transition: transform 220ms ease, background-color 220ms ease;
+}
+
+.vision-cta-badge i {
+    margin-left: 1px;
+}
+
+.vision-cta:hover .vision-cta-badge {
+    background: rgba(255, 255, 255, 0.24);
+    transform: translateX(2px);
+}
+
+.vision-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.vision-meta-cat {
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #4f584e;
+}
+
+.vision-meta-sep {
+    color: #9aa399;
+}
+
+.vision-meta-topic {
+    font-weight: 600;
+    color: #1c331e;
+}
+
+/* ---------- RIGHT VIDEO COLUMN ---------- */
+
+.vision-media {
     display: flex;
     align-items: center;
     justify-content: center;
-
-    border-radius: 50%;
-    background: #e8f2df;
-    color: #4f8a10;
-    font-size: 17px;
 }
 
-
-.pitch-feature h3 {
-    margin: 0 0 4px;
-    font-size: 15px;
-    color: #222;
+.vision-video-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #141c15;
+    box-shadow: 0 20px 50px rgba(28, 51, 30, 0.1);
 }
 
-
-.pitch-feature p {
-    margin: 0;
-    font-size: 12px;
-    line-height: 1.6;
-    color: #777;
+.vision-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #141c15;
 }
 
+/* ---------- TABLET ---------- */
 
-/* ================= BUTTON ================= */
-
-.pitch-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-
-    padding: 14px 24px;
-
-    background: #4f8a10;
-    color: #fff;
-
-    text-decoration: none;
-    border-radius: 5px;
-
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-
-    transition: 0.3s;
-}
-
-
-.pitch-btn:hover {
-    background: #356507;
-    transform: translateY(-2px);
-}
-
-
-.pitch-btn i {
-    transition: 0.3s;
-}
-
-
-.pitch-btn:hover i {
-    transform: translateX(5px);
-}
-
-
-/* =========================================================
-   PITCH SECTION - TABLET
-   ========================================================= */
-
-@media (max-width: 900px) {
-
-    .pitch-preview {
-        width: 92%;
-        padding: 55px 35px;
-    }
-
-
-    .pitch-content {
+@media (max-width: 960px) {
+    .vision-showcase-inner {
         grid-template-columns: 1fr;
-        gap: 45px;
+        gap: 36px;
     }
 
-
-    .pitch-text {
-        max-width: 700px;
-        margin: auto;
-        text-align: center;
+    .vision-editorial {
+        min-height: 0;
+        padding: 0;
     }
 
-
-    .pitch-features {
-        text-align: left;
+    .vision-copy {
+        max-width: 620px;
+        padding: 24px 0 28px;
     }
-
 }
 
-
-/* =========================================================
-   PITCH SECTION - MOBILE
-   ========================================================= */
+/* ---------- MOBILE ---------- */
 
 @media (max-width: 600px) {
-
-    .pitch-preview {
-        width: 94%;
-        margin: 70px auto;
-        padding: 45px 20px;
-        border-radius: 12px;
+    .vision-showcase {
+        padding: 48px 20px;
     }
 
-
-    .pitch-header {
-        margin-bottom: 35px;
+    .vision-copy {
+        padding: 20px 0 24px;
     }
 
-
-    .pitch-label {
-        font-size: 11px;
-        letter-spacing: 1.5px;
+    .vision-copy p {
+        font-size: 14px;
+        margin-bottom: 24px;
     }
 
+    .vision-video-frame {
+        border-radius: 16px;
+    }
+}
 
-    .pitch-header h1 {
-        font-size: 26px;
+@media (prefers-reduced-motion: reduce) {
+    .vision-cta,
+    .vision-cta-badge {
+        transition: none;
     }
 
-
-    .pitch-header p {
-        font-size: 13px;
-        line-height: 1.7;
+    .vision-cta:hover,
+    .vision-cta:hover .vision-cta-badge {
+        transform: none;
     }
-
-
-    .pitch-content {
-        gap: 35px;
-    }
-
-
-    .pitch-image-frame {
-        padding: 7px;
-    }
-
-
-    .pitch-image-overlay {
-        left: 7px;
-        right: 7px;
-        bottom: 7px;
-        padding: 12px;
-    }
-
-
-    .pitch-text h2 {
-        font-size: 25px;
-    }
-
-
-    .pitch-text > p {
-        font-size: 13px;
-    }
-
-
-    .pitch-feature {
-        gap: 12px;
-    }
-
-
-    .pitch-feature > i {
-        width: 38px;
-        height: 38px;
-        min-width: 38px;
-        font-size: 15px;
-    }
-
-
-    .pitch-btn {
-        width: 100%;
-        justify-content: center;
-        box-sizing: border-box;
-    }
-
 }
 
 
